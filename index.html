@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broto Fish POS</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/pos.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="store-name">Broto Fish Retail</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="active">POS</a>
+      <a href="admin.html">Manage Menu</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+  </header>
+
+  <main class="pos-layout">
+    <section class="menu-panel">
+      <div class="menu-toolbar">
+        <input id="searchInput" type="search" placeholder="Search fish..." />
+      </div>
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="cart-panel">
+      <div class="bill-header">
+        <div>
+          <div class="store-name-small">Broto Fish Retail</div>
+          <div id="billNumber">Bill # —</div>
+        </div>
+        <button id="clearCartBtn" class="btn btn-secondary">Clear Cart</button>
+      </div>
+
+      <div class="cart-lines" id="cartLines"></div>
+
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="row"><span>Tax</span><span id="tax">₹0</span></div>
+        <div class="row grand"><span>Total</span><span id="grandTotal">₹0</span></div>
+      </div>
+
+      <div class="actions">
+        <button id="payNowBtn" class="btn btn-primary">Pay Now</button>
+        <button id="printBillBtn" class="btn">Print Bill</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="qrModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="qrTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="qrTitle">Scan to Pay (UPI)</h2>
+        <button id="closeQrBtn" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="upiQrImage" src="assets/qr/upi_qr_placeholder.svg" alt="UPI QR Code" />
+      </div>
+      <div class="modal-footer">
+        <button id="markPaidBtn" class="btn btn-primary">Mark Paid</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/utils.js"></script>
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/cart.js"></script>
+  <script type="module" src="js/billing.js"></script>
+</body>
+</html>
+
+

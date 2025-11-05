@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports - Broto Fish POS</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/reports.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Monthly Sales Report</h1>
+    <nav class="top-nav">
+      <a href="index.html">POS</a>
+      <a href="admin.html">Manage Menu</a>
+      <a href="reports.html" class="active">Reports</a>
+    </nav>
+  </header>
+
+  <main class="reports-layout">
+    <section class="filters">
+      <label for="monthInput">Month</label>
+      <input id="monthInput" type="month" />
+      <button id="runReportBtn" class="btn btn-primary">Run</button>
+      <button id="exportCsvBtn" class="btn">Export CSV</button>
+    </section>
+
+    <section class="summary" id="summary"></section>
+
+    <section class="details">
+      <table class="report-table" id="reportTable">
+        <thead>
+          <tr>
+            <th>Bill No</th>
+            <th>Date</th>
+            <th>Item</th>
+            <th>Qty (Kg)</th>
+            <th>Price/Kg</th>
+            <th>Line Total</th>
+            <th>Grand Total</th>
+            <th>Method</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="js/utils.js"></script>
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/reports.js"></script>
+</body>
+</html>
+
+
